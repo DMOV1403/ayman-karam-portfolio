@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayman Karam | Media Buyer & Content Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14120d;
+    --bg-2:#1b1812;
+    --cream:#efe7d4;
+    --cream-dim:#c2b8a0;
+    --muted:#867d6b;
+    --gold:#dcbb7c;
+    --gold-soft:#cBaa6c;
+    --gold-soft:#cbab6d;
+    --line:rgba(239,231,212,.10);
+    --glass:rgba(239,231,212,.045);
+    --maxw:1200px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:"Instrument Sans",sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(960px 520px at 80% -8%, rgba(220,187,124,.12), transparent 60%),
+      radial-gradient(760px 620px at -6% 28%, rgba(220,187,124,.06), transparent 55%),
+      radial-gradient(820px 820px at 112% 112%, rgba(220,187,124,.07), transparent 60%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px;position:relative;z-index:2}
+  ::selection{background:var(--gold);color:#14120d}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;
+    justify-content:space-between;padding:20px 30px;transition:background .4s var(--ease),backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(20,18,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .brand{font-family:"Fraunces",serif;font-weight:600;font-size:19px;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .brand .ini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#14120d;font-size:13px;font-weight:700;font-family:"Instrument Sans"}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{color:var(--cream-dim);text-decoration:none;font-size:14px;letter-spacing:.4px;text-transform:uppercase;transition:color .25s;position:relative}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--gold);transition:width .3s var(--ease)}
+  .navlinks a:hover{color:var(--cream)}.navlinks a:hover::after{width:100%}
+  .nav-cta{padding:9px 18px;border:1px solid var(--line);border-radius:40px;color:var(--cream)!important}
+  .nav-cta:hover{border-color:var(--gold);background:var(--glass)}
+  .nav-cta::after{display:none}
+  @media(max-width:760px){.navlinks a:not(.nav-cta){display:none}}
+
+  /* HERO */
+  header.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;padding:130px 0 70px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:28px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-family:"Fraunces",serif;font-weight:340;font-size:clamp(46px,6.4vw,96px);line-height:.96;letter-spacing:-.02em}
+  .hero h1 .it{font-style:italic;font-weight:400;color:var(--gold)}
+  .hero h1 .out{-webkit-text-stroke:1.2px var(--cream-dim);color:transparent}
+  .hero-sub{margin-top:30px;max-width:540px;font-size:18.5px;color:var(--cream-dim);line-height:1.7}
+  .hero-sub b{color:var(--cream);font-weight:600}
+  .hero-cta{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:44px;text-decoration:none;font-size:15.5px;font-weight:600;transition:.3s var(--ease)}
+  .btn-primary{background:var(--gold);color:#14120d}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px -12px rgba(220,187,124,.6)}
+  .btn-ghost{border:1px solid var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+  /* portrait */
+  .portrait-wrap{position:relative;justify-self:center;width:100%;max-width:370px}
+  .portrait-wrap::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);
+    border:1px solid var(--gold);border-radius:18px;z-index:0;opacity:.55;transition:transform .6s var(--ease)}
+  .portrait-wrap:hover::before{transform:translate(10px,10px)}
+  .portrait{position:relative;z-index:1;border-radius:18px;overflow:hidden;padding:10px;
+    border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);aspect-ratio:600/720;
+    background:linear-gradient(160deg,rgba(239,231,212,.06),rgba(20,18,13,.4))}
+  .portrait .frame-inner{width:100%;height:100%;border-radius:11px;overflow:hidden;position:relative}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(.15) contrast(1.03);transition:filter .6s var(--ease),transform .8s var(--ease)}
+  .portrait-wrap:hover .portrait img{filter:grayscale(0) contrast(1.05);transform:scale(1.04)}
+  .portrait .frame-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,13,.55),transparent 45%)}
+  .float-badge{position:absolute;display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:16px;
+    background:rgba(20,18,13,.66);backdrop-filter:blur(12px);border:1px solid var(--line);z-index:3;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+  .float-badge .b-val{font-family:"Fraunces",serif;font-size:26px;font-weight:500;line-height:1;color:var(--cream)}
+  .float-badge .b-val .u{color:var(--gold);font-style:italic;font-size:.62em}
+  .float-badge .b-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-soft)}
+  .fb-1{top:18%;left:-44px;animation:floaty 6s var(--ease) infinite}
+  .fb-2{bottom:14%;right:-38px;animation:floaty 6s var(--ease) infinite .8s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @media(max-width:880px){
+    header.hero{grid-template-columns:1fr;gap:48px;text-align:left;padding-top:120px}
+    .portrait-wrap{max-width:300px;justify-self:start;order:-1}
+    .fb-1{left:-22px}.fb-2{right:-18px}
+  }
+
+  /* facts strip */
+  .facts{margin-top:38px;display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:560px}
+  .fact{flex:1;min-width:120px;padding:16px 18px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .fact .k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft)}
+  .fact .v{margin-top:6px;font-size:15px;color:var(--cream);font-weight:600;line-height:1.25}
+  @media(max-width:880px){.facts{max-width:none}}
+
+  /* tools strip */
+  .tools-strip{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .tools-strip h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  .tools-list{display:flex;flex-wrap:wrap;gap:10px 12px}
+  .tool{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--cream-dim);border:1px solid var(--line);border-radius:10px;padding:9px 14px;transition:.25s var(--ease)}
+  .tool:hover{color:var(--cream);border-color:var(--gold);background:var(--glass)}
+  .tool b{color:var(--gold);font-weight:600}
+
+  /* work gallery */
+  .work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .work{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);
+    grid-column:span 2;aspect-ratio:1/1;cursor:pointer}
+  .work.wide{grid-column:span 3}
+  .work.tall{grid-column:span 3;aspect-ratio:16/10}
+  .work img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s}
+  .work:hover img{transform:scale(1.07)}
+  .work-cap{position:absolute;inset:auto 0 0 0;padding:34px 18px 16px;z-index:2;
+    background:linear-gradient(to top,rgba(16,14,10,.92),transparent);transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
+  .work:hover .work-cap{transform:none;opacity:1}
+  .work-cap .wt{font-family:"Fraunces",serif;font-size:18px;color:var(--cream);line-height:1.2}
+  .work-cap .ws{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--gold-soft);margin-top:4px;text-transform:uppercase}
+  .work::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(239,231,212,.06);border-radius:16px;z-index:1;pointer-events:none}
+  @media(max-width:760px){
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .work,.work.wide,.work.tall{grid-column:span 1;aspect-ratio:1/1}
+    .work-cap{opacity:1;transform:none}
+  }
+
+  /* reveal */
+  .rise{opacity:0;transform:translateY(26px);animation:rise 1s var(--ease) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .obs{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .obs.in{opacity:1;transform:none}
+
+  /* SECTION */
+  section{padding:108px 0;position:relative}
+  .sec-head{margin-bottom:50px;max-width:720px}
+  .sec-kicker{display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--gold-soft);letter-spacing:2px;margin-bottom:18px}
+  .sec-kicker .ln{width:42px;height:1px;background:var(--gold-soft);opacity:.6}
+  .sec-title{font-family:"Fraunces",serif;font-weight:360;font-size:clamp(30px,4.6vw,50px);letter-spacing:-.01em;line-height:1.05}
+  .sec-title .it{font-style:italic;color:var(--gold)}
+  .sec-intro{margin-top:18px;color:var(--cream-dim);font-size:18px;line-height:1.65}
+  .divider{height:1px;background:var(--line);width:100%}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:60px;align-items:start}
+  .about-lead{font-family:"Fraunces",serif;font-weight:330;font-size:clamp(22px,2.5vw,30px);line-height:1.42;color:var(--cream)}
+  .about-lead em{font-style:italic;color:var(--gold)}
+  .about-body{margin-top:22px;color:var(--cream-dim);font-size:16.5px}
+  .sign{margin-top:30px;font-family:"Fraunces",serif;font-style:italic;font-size:30px;color:var(--gold)}
+  .about-side{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:28px;backdrop-filter:blur(8px)}
+  .about-side h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  .skill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:7px 13px;border:1px solid var(--line);border-radius:30px;color:var(--cream-dim);transition:.25s var(--ease);background:rgba(239,231,212,.02)}
+  .chip:hover{color:#14120d;background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* METRICS */
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .metric{border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:var(--glass);position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
+  .metric::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 120px at 100% 0%,rgba(220,187,124,.16),transparent 70%);opacity:0;transition:opacity .4s}
+  .metric:hover{transform:translateY(-6px);border-color:rgba(220,187,124,.4)}.metric:hover::before{opacity:1}
+  .metric .val{font-family:"Fraunces",serif;font-weight:430;font-size:clamp(38px,5vw,56px);line-height:1;letter-spacing:-.02em;color:var(--cream)}
+  .metric .val .u{color:var(--gold);font-size:.55em;font-style:italic}
+  .metric .lbl{margin-top:14px;font-size:14px;color:var(--cream-dim);line-height:1.45}
+  .metric .tag{margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  @media(max-width:900px){.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.metrics-grid{grid-template-columns:1fr}}
+  /* markets */
+  .markets{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .market{border:1px solid var(--line);border-radius:18px;padding:28px 30px;background:var(--glass);
+    backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:20px;transition:.4s var(--ease)}
+  .market:hover{border-color:rgba(220,187,124,.4);transform:translateY(-4px)}
+  .market-head{display:flex;align-items:center;gap:14px}
+  .market-flag{font-size:30px;line-height:1}
+  .market-name{font-family:"Fraunces",serif;font-size:24px;font-weight:430}
+  .market-name small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;
+    text-transform:uppercase;color:var(--gold-soft);margin-top:3px;font-weight:400}
+  .market-stats{display:flex;gap:30px;flex-wrap:wrap}
+  .ms .ms-v{font-family:"Fraunces",serif;font-size:30px;font-weight:480;line-height:1;color:var(--cream)}
+  .ms .ms-v .u{color:var(--gold);font-style:italic;font-size:.6em}
+  .ms .ms-k{font-size:13px;color:var(--cream-dim);margin-top:6px}
+  @media(max-width:680px){.markets{grid-template-columns:1fr}}
+
+  /* EXPERIENCE */
+  .job{display:grid;grid-template-columns:120px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--line);transition:padding-left .4s var(--ease)}
+  .job:hover{padding-left:14px}
+  .job:last-child{border-bottom:1px solid var(--line)}
+  .job .yr{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--gold);letter-spacing:1px;padding-top:6px}
+  .job .role{font-family:"Fraunces",serif;font-size:26px;font-weight:400;line-height:1.15}
+  .job .org{color:var(--gold-soft);font-size:14.5px;margin-top:4px;font-family:"JetBrains Mono",monospace;letter-spacing:.5px}
+  .job .desc{color:var(--cream-dim);font-size:16px;margin-top:14px;max-width:690px}
+  .job .badge{display:inline-block;margin-left:10px;font-size:11px;font-family:"JetBrains Mono",monospace;color:var(--gold);border:1px solid rgba(220,187,124,.4);padding:2px 9px;border-radius:20px;vertical-align:middle;letter-spacing:1px}
+  @media(max-width:680px){.job{grid-template-columns:1fr;gap:8px}}
+
+  /* CHANNELS */
+  .channels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ch{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--glass);backdrop-filter:blur(8px);position:relative;overflow:hidden;transition:.4s var(--ease)}
+  .ch:hover{transform:translateY(-6px);border-color:rgba(220,187,124,.35)}
+  .ch-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .ch-plat{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft)}
+  .ch-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);color:var(--cream);background:rgba(239,231,212,.03)}
+  .ch h3{font-family:"Fraunces",serif;font-weight:420;font-size:30px;line-height:1;color:var(--cream)}
+  .ch .ch-sub{font-size:13.5px;color:var(--muted);margin-top:4px;font-family:"JetBrains Mono",monospace}
+  .ch-stats{margin-top:22px;display:flex;flex-direction:column;gap:11px}
+  .ch-stat{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:11px}
+  .ch-stat .k{font-size:13.5px;color:var(--cream-dim)}
+  .ch-stat .v{font-family:"Fraunces",serif;font-size:20px;color:var(--cream);font-weight:500}
+  @media(max-width:880px){.channels{grid-template-columns:1fr}}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:128px 0 86px}
+  .contact .big{font-family:"Fraunces",serif;font-weight:330;font-size:clamp(40px,8vw,100px);line-height:.96;letter-spacing:-.02em}
+  .contact .big .it{font-style:italic;color:var(--gold)}
+  .contact-sub{margin-top:24px;color:var(--cream-dim);font-size:18px;max-width:520px;margin-left:auto;margin-right:auto}
+  .contact-links{margin-top:42px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .clink{display:inline-flex;align-items:center;gap:11px;padding:14px 26px;border:1px solid var(--line);border-radius:44px;color:var(--cream);text-decoration:none;font-size:15.5px;transition:.3s var(--ease);background:var(--glass)}
+  .clink:hover{border-color:var(--gold);background:var(--gold);color:#14120d;transform:translateY(-3px)}
+  .clink svg{width:17px;height:17px}
+  footer{border-top:1px solid var(--line);padding:32px 0;text-align:center}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand"><span class="ini">AK</span> Ayman Karam</div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#results">Results</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-cta">Say hello</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div>
+      <div class="eyebrow rise" style="animation-delay:.05s"><span class="dot"></span> Hey, I'm Ayman</div>
+      <h1>
+        <span class="rise" style="animation-delay:.12s;display:block">I help brands</span>
+        <span class="rise out" style="animation-delay:.24s;display:block">get noticed,</span>
+        <span class="rise" style="animation-delay:.36s;display:block">and actually <span class="it">grow.</span></span>
+      </h1>
+      <p class="hero-sub rise" style="animation-delay:.5s">
+        I'm a <b>media buyer and content creator</b> from Egypt, now working across the UAE.
+        For close to a decade I've helped brands get seen, get clicks, and turn ad budgets
+        into real results, by pairing creative I genuinely care about with numbers I check every single day.
+      </p>
+      <div class="hero-cta rise" style="animation-delay:.62s">
+        <a class="btn btn-primary" href="#contact">Let's work together</a>
+        <a class="btn btn-ghost" href="assets/Ayman-Karam-CV.pdf" download>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Download CV
+        </a>
+      </div>
+      <div class="facts rise" style="animation-delay:.72s">
+        <div class="fact"><div class="k">Experience</div><div class="v">8+ years</div></div>
+        <div class="fact"><div class="k">Markets</div><div class="v">Egypt &amp; UAE</div></div>
+        <div class="fact"><div class="k">Languages</div><div class="v">Arabic &amp; English</div></div>
+        <div class="fact"><div class="k">Status</div><div class="v" style="color:var(--gold)">Open to work</div></div>
+      </div>
+    </div>
+
+    <div class="portrait-wrap rise" style="animation-delay:.4s">
+      <div class="portrait"><div class="frame-inner"><img src="assets/ayman.jpg" alt="Ayman Karam"></div></div>
+      <div class="float-badge fb-1">
+        <span class="b-val">4.2<span class="u">x</span></span>
+        <span class="b-lbl">avg ROAS</span>
+      </div>
+      <div class="float-badge fb-2">
+        <span class="b-val">+72<span class="u">%</span></span>
+        <span class="b-lbl">reach lift</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="sec-kicker"><span class="ln"></span>01 · About</div>
+      <h2 class="sec-title">A little about <span class="it">me</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="obs">
+        <p class="about-lead">
+          I don't like spending a client's money on guesses. I'd rather <em>test, watch the data,
+          and double down</em> on whatever's actually working.
+        </p>
+        <p class="about-body">
+          I started out running campaigns for an agency back in 2016, and somewhere along the way
+          I fell for the part where strategy meets numbers, where a good idea meets a dashboard that
+          proves it landed. These days I split my time between content that people want to watch and
+          the paid media that gets it in front of the right audience.
+        </p>
+        <p class="about-body">
+          I've worked across Egypt and the UAE, scaled accounts from a few hundred followers into
+          real communities, and learned that the best marketing rarely feels like marketing. I studied
+          Computer Science at the Faculty of Computers and Information, which is probably why I trust
+          a spreadsheet as much as a good hook.
+        </p>
+        <div class="sign">Ayman</div>
+      </div>
+      <aside class="about-side obs">
+        <h4>What I do well</h4>
+        <div class="skill-row">
+          <span class="chip">Media Buying</span>
+          <span class="chip">Paid Ads</span>
+          <span class="chip">Google Ads</span>
+          <span class="chip">Campaign Optimization</span>
+          <span class="chip">Audience Targeting</span>
+          <span class="chip">Lookalike Audiences</span>
+          <span class="chip">A/B Testing</span>
+          <span class="chip">Budget Allocation</span>
+          <span class="chip">Content Strategy</span>
+          <span class="chip">Social Calendars</span>
+          <span class="chip">Copywriting</span>
+          <span class="chip">Competitor Analysis</span>
+          <span class="chip">Engagement</span>
+          <span class="chip">Community Management</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="tools-strip obs">
+      <h4>Tools &amp; platforms I work in</h4>
+      <div class="tools-list">
+        <span class="tool"><b>Meta</b> Ads Manager</span>
+        <span class="tool"><b>TikTok</b> Ads Manager</span>
+        <span class="tool"><b>Google</b> Ads</span>
+        <span class="tool"><b>YouTube</b> Studio</span>
+        <span class="tool"><b>Meta</b> Business Suite</span>
+        <span class="tool">Google Analytics</span>
+        <span class="tool">Canva</span>
+        <span class="tool">CapCut</span>
+        <span class="tool">Adobe Photoshop</span>
+        <span class="tool">Google Sheets</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="sec-head">
+      <div class="sec-kicker"><span class="ln"></span>02 · Results</div>
+      <h2 class="sec-title">Proof, not <span class="it">promises</span></h2>
+      <p class="sec-intro">Numbers I'm proud of, pulled straight from real campaigns I've run.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric obs">
+        <div class="val" data-count="4.2" data-dec="1">0<span class="u">x</span></div>
+        <div class="lbl">Average return on ad spend across my key campaigns</div>
+        <div class="tag">ROAS</div>
+      </div>
+      <div class="metric obs" style="transition-delay:.08s">
+        <div class="val">+<span data-count="72">0</span><span class="u">%</span></div>
+        <div class="lbl">More reach after reworking the targeting and creative</div>
+        <div class="tag">Audience growth</div>
+      </div>
+      <div class="metric obs" style="transition-delay:.16s">
+        <div class="val">−<span data-count="35">0</span> <span class="u">AED</span></div>
+        <div class="lbl">Lower cost per acquisition in the UAE market</div>
+        <div class="tag">CPA cut</div>
+      </div>
+      <div class="metric obs" style="transition-delay:.24s">
+        <div class="val"><span data-count="122">0</span><span class="u">K</span></div>
+        <div class="lbl">Likes on organic short-form content I created</div>
+        <div class="tag">Earned engagement</div>
+      </div>
+    </div>
+
+    <div class="markets">
+      <div class="market obs">
+        <div class="market-head">
+          <span class="market-flag">🇪🇬</span>
+          <span class="market-name">Egypt<small>Home base · since 2016</small></span>
+        </div>
+        <div class="market-stats">
+          <div class="ms"><div class="ms-v">1.2<span class="u">M+</span></div><div class="ms-k">organic views across channels</div></div>
+          <div class="ms"><div class="ms-v">40<span class="u">K</span></div><div class="ms-k">community built &amp; grown</div></div>
+          <div class="ms"><div class="ms-v">4.2<span class="u">x</span></div><div class="ms-k">avg ROAS on campaigns</div></div>
+        </div>
+      </div>
+      <div class="market obs" style="transition-delay:.1s">
+        <div class="market-head">
+          <span class="market-flag">🇦🇪</span>
+          <span class="market-name">UAE<small>New market · since 2024</small></span>
+        </div>
+        <div class="market-stats">
+          <div class="ms"><div class="ms-v">−35<span class="u">AED</span></div><div class="ms-k">lower cost per acquisition</div></div>
+          <div class="ms"><div class="ms-v">+72<span class="u">%</span></div><div class="ms-k">reach after retargeting</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="sec-head">
+      <div class="sec-kicker"><span class="ln"></span>03 · Selected work</div>
+      <h2 class="sec-title">Campaigns &amp; <span class="it">creative</span></h2>
+      <p class="sec-intro">A few of the ad creatives and campaigns I've designed and run for brands across Egypt and the UAE.</p>
+    </div>
+    <div class="work-grid">
+      <figure class="work tall obs">
+        <img src="assets/work/w2.jpg" alt="Rahel advertising campaign">
+        <figcaption class="work-cap"><div class="wt">Rahel — Advertising launch</div><div class="ws">Brand campaign · Social</div></figcaption>
+      </figure>
+      <figure class="work obs" style="transition-delay:.06s">
+        <img src="assets/work/w1.jpg" alt="Zagel X campaign">
+        <figcaption class="work-cap"><div class="wt">Zagel "X" promo</div><div class="ws">Key visual</div></figcaption>
+      </figure>
+      <figure class="work obs" style="transition-delay:.12s">
+        <img src="assets/work/w3.jpg" alt="World Cup themed creative">
+        <figcaption class="work-cap"><div class="wt">World-Cup hype piece</div><div class="ws">Seasonal · Engagement</div></figcaption>
+      </figure>
+      <figure class="work obs" style="transition-delay:.18s">
+        <img src="assets/work/w4.jpg" alt="Echo live event campaign">
+        <figcaption class="work-cap"><div class="wt">Echo — Live event</div><div class="ws">Event promo</div></figcaption>
+      </figure>
+      <figure class="work obs" style="transition-delay:.24s">
+        <img src="assets/work/w5.jpg" alt="Match prediction and travel visa campaign">
+        <figcaption class="work-cap"><div class="wt">Match-day &amp; travel offer</div><div class="ws">Promo · Lead-gen</div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-kicker"><span class="ln"></span>04 · Experience</div>
+      <h2 class="sec-title">The road <span class="it">so far</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="job obs">
+        <div class="yr">2024</div>
+        <div>
+          <div class="role">Marketing Manager &amp; Campaign Specialist <span class="badge">UAE</span></div>
+          <div class="org">Al Batal Al Romani, Document Clearing Services</div>
+          <p class="desc">
+            Built the whole digital playbook for a UAE-based legal &amp; consular service from scratch:
+            localized content, the targeting, the lot. Ran paid campaigns across social, sharpened the
+            lead quality, and brought CPA down by 35 AED while keeping the messaging aligned with what
+            clients actually needed.
+          </p>
+        </div>
+      </div>
+      <div class="job obs">
+        <div class="yr">2021</div>
+        <div>
+          <div class="role">Marketing Manager &amp; Lead Media Buyer</div>
+          <div class="org">Echo Production</div>
+          <p class="desc">
+            Owned the long-term strategy and led the media buying. Produced viral, multi-platform content,
+            managed the budgets, and hit an average 4.2x ROAS on key campaigns. I lived in the analytics,
+            checking KPIs daily, trimming what didn't work, and scaling what did.
+          </p>
+        </div>
+      </div>
+      <div class="job obs">
+        <div class="yr">2018</div>
+        <div>
+          <div class="role">Content Creator &amp; Ads Campaign Manager</div>
+          <div class="org">Arrow Production &amp; Advertising</div>
+          <p class="desc">
+            Brought in B2B clients through targeted outreach and campaigns built around real goals.
+            Set up content calendars that kept production smooth and the brand voice consistent, and
+            grew localized audience reach by 72% along the way.
+          </p>
+        </div>
+      </div>
+      <div class="job obs">
+        <div class="yr">2016</div>
+        <div>
+          <div class="role">Advertising Campaign Specialist</div>
+          <div class="org">Zagel Advertising Agency</div>
+          <p class="desc">
+            Where it all started. Ran campaigns end to end (creative, placement, tracking) and got
+            hooked on the part where a good idea meets the numbers that prove it worked.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CHANNELS -->
+  <section id="channels">
+    <div class="sec-head">
+      <div class="sec-kicker"><span class="ln"></span>05 · Channels</div>
+      <h2 class="sec-title">Where the work <span class="it">shows up</span></h2>
+      <p class="sec-intro">A snapshot of what the content looks like once it's live and growing.</p>
+    </div>
+    <div class="channels">
+
+      <article class="ch obs">
+        <div class="ch-top">
+          <span class="ch-plat">TikTok · Organic</span>
+          <span class="ch-icon"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M16.5 3c.3 2.1 1.6 3.7 3.7 4v2.5c-1.3.1-2.6-.3-3.7-1v6.4c0 3.2-2.4 5.6-5.5 5.6S5.5 18.1 5.5 15s2.8-5.6 5.9-5.1v2.7c-.4-.1-.8-.2-1.2-.2-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7V3h3.6z"/></svg></span>
+        </div>
+        <h3>122K</h3>
+        <div class="ch-sub">total likes · @remontraveler</div>
+        <div class="ch-stats">
+          <div class="ch-stat"><span class="k">Followers</span><span class="v">40K</span></div>
+          <div class="ch-stat"><span class="k">Video views</span><span class="v">353.4K</span></div>
+          <div class="ch-stat"><span class="k">Watch time</span><span class="v">473h</span></div>
+        </div>
+      </article>
+
+      <article class="ch obs" style="transition-delay:.1s">
+        <div class="ch-top">
+          <span class="ch-plat">YouTube · Organic</span>
+          <span class="ch-icon"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></span>
+        </div>
+        <h3>507K</h3>
+        <div class="ch-sub">views across hero uploads</div>
+        <div class="ch-stats">
+          <div class="ch-stat"><span class="k">Top video</span><span class="v">308.9K</span></div>
+          <div class="ch-stat"><span class="k">Engaged views</span><span class="v">25.4K</span></div>
+          <div class="ch-stat"><span class="k">Watch hours</span><span class="v">437.7</span></div>
+        </div>
+      </article>
+
+      <article class="ch obs" style="transition-delay:.2s">
+        <div class="ch-top">
+          <span class="ch-plat">Facebook · Paid</span>
+          <span class="ch-icon"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7v-3.5h3.1V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.24 2.7.24v3h-1.5c-1.5 0-2 .93-2 1.9v2.2h3.4l-.55 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span>
+        </div>
+        <h3>363K</h3>
+        <div class="ch-sub">campaign video views</div>
+        <div class="ch-stats">
+          <div class="ch-stat"><span class="k">Link clicks</span><span class="v">4,811</span></div>
+          <div class="ch-stat"><span class="k">Engagements</span><span class="v">1,907</span></div>
+          <div class="ch-stat"><span class="k">New followers</span><span class="v">2,800+</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="obs">
+      <div class="eyebrow" style="justify-content:center"><span class="dot"></span> Open to new projects</div>
+      <h2 class="big">Got a brand to <br><span class="it">grow?</span></h2>
+      <p class="contact-sub">Tell me what you're working on, and I'll tell you honestly whether I can help, and how.</p>
+      <div class="contact-links">
+        <a class="clink" href="mailto:ayman.karam122@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          ayman.karam122@gmail.com
+        </a>
+        <a class="clink" href="tel:+201012950552">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          +20 101 295 0552
+        </a>
+        <a class="clink" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="clink" href="https://facebook.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7v-3.5h3.1V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.24 2.7.24v3h-1.5c-1.5 0-2 .93-2 1.9v2.2h3.4l-.55 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+          Facebook
+        </a>
+        <a class="clink" href="assets/Ayman-Karam-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>AYMAN KARAM · MEDIA BUYER &amp; CONTENT CREATOR · CAIRO &amp; UAE · 2026</p>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+  const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.18});
+  document.querySelectorAll('.obs').forEach(el=>io.observe(el));
+
+  const fmt=(n,dec)=>dec?n.toFixed(dec):Math.round(n).toLocaleString();
+  const countup=(el)=>{
+    const target=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||0);
+    const dur=1500,start=performance.now();
+    const tick=(now)=>{const p=Math.min((now-start)/dur,1);const e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e,dec);if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(target,dec);};
+    requestAnimationFrame(tick);
+  };
+  const cio=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){countup(x.target);cio.unobserve(x.target);}})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
